@@ -1,0 +1,294 @@
+:root {
+  --primary: #004D40;
+  --primary-dark: #003B2F;
+  --accent: #D4AF37;
+  --background: #F8FAF8;
+  --card-bg: #FFFFFF;
+  --surface-secondary: #EEF5F2;
+  --text-primary: #1A1A1A;
+  --text-secondary: #666666;
+  --border: #E5E7EB;
+  --success: #22C55E;
+  --warning: #F59E0B;
+  --error: #EF4444;
+
+  --radius-btn: 16px;
+  --radius-card: 20px;
+  --radius-sheet: 24px;
+  
+  --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.05);
+  --shadow-card: 0 8px 30px rgba(0, 0, 0, 0.08);
+  
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: #e0e0e0; /* Desktop background */
+  color: var(--text-primary);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+}
+
+.iphone-presentation {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100vh;
+  padding: 20px;
+}
+
+.iphone-frame {
+  position: relative;
+  width: 393px;
+  height: 852px;
+  background-color: var(--background);
+  border-radius: 55px;
+  box-shadow: 0 0 0 2px #505050,
+              0 0 0 4px #1a1a1a,
+              0 0 0 10px #0f0f0f,
+              0 20px 40px rgba(0,0,0,0.3);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.hardware-buttons {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+.button-action {
+  position: absolute;
+  left: -12px;
+  top: 115px;
+  width: 3px;
+  height: 25px;
+  background: #333;
+  border-radius: 2px 0 0 2px;
+}
+
+.button-vol-up {
+  position: absolute;
+  left: -12px;
+  top: 165px;
+  width: 3px;
+  height: 60px;
+  background: #333;
+  border-radius: 2px 0 0 2px;
+}
+
+.button-vol-down {
+  position: absolute;
+  left: -12px;
+  top: 240px;
+  width: 3px;
+  height: 60px;
+  background: #333;
+  border-radius: 2px 0 0 2px;
+}
+
+.button-power {
+  position: absolute;
+  right: -12px;
+  top: 185px;
+  width: 3px;
+  height: 90px;
+  background: #333;
+  border-radius: 0 2px 2px 0;
+}
+
+.dynamic-island {
+  position: absolute;
+  top: 11px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 35px;
+  background-color: #000;
+  border-radius: 20px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+}
+
+.dynamic-island .camera {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #111;
+  box-shadow: inset 0 0 4px rgba(255,255,255,0.1);
+  margin-left: 2px;
+}
+
+.dynamic-island .sensor {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #111;
+  margin-right: 2px;
+}
+
+.status-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 28px 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #000;
+  z-index: 90;
+  position: relative;
+  height: 54px;
+  background-color: var(--background);
+}
+
+.status-bar .time {
+  letter-spacing: -0.3px;
+}
+
+.status-bar .status-icons {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+#app-container {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background-color: var(--background);
+  display: flex;
+  flex-direction: column;
+}
+
+.home-indicator {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 135px;
+  height: 5px;
+  background-color: #000;
+  border-radius: 3px;
+  z-index: 100;
+}
+
+/* Typography */
+h1, .h1 { font-size: 32px; font-weight: 700; line-height: 1.2; font-family: 'Poppins', sans-serif; }
+h2, .h2 { font-size: 24px; font-weight: 600; line-height: 1.3; font-family: 'Poppins', sans-serif; }
+h3, .h3 { font-size: 20px; font-weight: 600; line-height: 1.4; font-family: 'Poppins', sans-serif; }
+p, .body { font-size: 16px; line-height: 1.5; }
+.caption { font-size: 13px; line-height: 1.4; color: var(--text-secondary); }
+
+/* Utilities */
+.text-center { text-align: center; }
+.text-primary { color: var(--primary); }
+.text-accent { color: var(--accent); }
+.text-secondary { color: var(--text-secondary); }
+.mb-1 { margin-bottom: 8px; }
+.mb-2 { margin-bottom: 16px; }
+.mb-3 { margin-bottom: 24px; }
+.mb-4 { margin-bottom: 32px; }
+.mt-1 { margin-top: 8px; }
+.mt-2 { margin-top: 16px; }
+.mt-3 { margin-top: 24px; }
+
+/* Buttons */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 16px 24px;
+  border-radius: var(--radius-btn);
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  border: none;
+  transition: var(--transition);
+  gap: 8px;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: white;
+}
+.btn-primary:hover {
+  background-color: var(--primary-dark);
+}
+
+.btn-secondary {
+  background-color: var(--surface-secondary);
+  color: var(--primary);
+}
+
+.btn-outline {
+  background-color: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+}
+
+/* Screen Layouts */
+.screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--background);
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(100%);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  z-index: 10;
+  overflow-y: auto;
+}
+
+.screen.active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(0);
+}
+
+/* Animations */
+@keyframes slideUp {
+  from { transform: translateY(100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.fade-in { animation: fadeIn 0.4s ease forwards; }
+.slide-up { animation: slideUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.1); border-radius: 4px; }
